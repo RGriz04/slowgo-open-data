@@ -17,6 +17,13 @@ SlowGo):
   `lists/fl.speed-overrides.json`; each row names its sources in `register_sources`). Florida county records are
   public records (Florida Constitution art. I §24; chapter 119 Florida Statutes; Microdecisions, Inc. v. Skinner,
   889 So. 2d 871 (Fla. 2d DCA 2004)).
+- Sumter County, Florida (public records) — sign panel records (Sign_CrewEdits): speed limits on 56 county roads
+  (`source:maxspeed=Sumter County`, `slowgo:src=sumter-sign:<record>`); road centrelines: which roads in The Villages
+  are District roads (`slowgo:cartlsv`).
+- City of Wildwood, Florida (public records) — Golf Cart District Map: golf-cart access on 61 ways
+  (`slowgo:cart_access=wildwood_permitted`, `slowgo:src=wildwood-gcd:<record>`).
+- Village Community Development Districts, Florida (public records) — Golf Car Rules of the Road: the rule behind
+  `slowgo:cartlsv` (facts only; no text copied).
 
 Laws the lists cite (public law; named for reference): Florida Statutes §316.2122 (`lists/fl.crossings.json`).
 

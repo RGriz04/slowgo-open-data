@@ -3,32 +3,33 @@
   "release": "2026-09-23.1",
   "built": "2026-10-15",
   "min_confidence": "0.6",
-  "places": "402701"
+  "places": "402372",
+  "revision": "r5: r4 + 75 golf rows at their arrival points (2026-11-04)"
  },
- "total_places": 402701,
+ "total_places": 402372,
  "files": {
   "places.jsonl.gz": {
-   "places": 402701,
-   "bytes": 34225257,
-   "sha256": "8bf36e9d8a5f1c1b01dbf8bc8d3986cf7090b887c8cd79dfd22c03bc7686c536"
+   "places": 402372,
+   "bytes": 34196998,
+   "sha256": "0494b131e18b168ddca3e87dd34964ac48bfc1b5040ec2ba0559be3488d8af4d"
   }
  },
  "rows_by_source": {
-  "overture:meta": 200798,
-  "osm": 157540,
-  "overture:foursquare": 47727,
-  "overture:brightquery": 45256,
-  "overture:microsoft": 32920,
-  "overture:alltheplaces": 9644,
-  "overture:dac": 7586,
+  "overture:meta": 200663,
+  "osm": 157357,
+  "overture:foursquare": 47710,
+  "overture:brightquery": 45253,
+  "overture:microsoft": 32855,
+  "overture:alltheplaces": 9614,
+  "overture:dac": 7585,
   "overture:renderseo": 119,
   "overture:pinmeto": 1
  },
  "rows_by_address_state": {
-  "FL": 147452,
-  "NY": 144270,
-  "GA": 69222,
-  "AZ": 41356,
+  "FL": 147372,
+  "NY": 144041,
+  "GA": 69221,
+  "AZ": 41337,
   "NJ": 38,
   "PA": 29,
   "NV": 28,

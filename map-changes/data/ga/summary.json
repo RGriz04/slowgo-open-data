@@ -1,27 +1,32 @@
 {
  "state": "ga",
- "mode": "stamps",
+ "mode": "stamps+diff",
  "inputs": {
   "stock": {
    "file": "georgia-260831.osm.pbf (Geofabrik 2026-08-31, stock; not kept)",
    "sha256": "5117cfe6e557cd4d8ad3bb8fc48e81b89ba676e41d29cb4f6d9e343e3bd04c54"
   },
   "final": {
+   "file": "ga-R5.osm.pbf",
+   "bytes": 356306239,
+   "sha256": "fca06e95391bbe083f9621b391ea0704b13c948391b3a65d6d2405a68cd76847"
+  },
+  "base": {
    "file": "ga-S-nofast.osm.pbf",
    "bytes": 356302247,
    "sha256": "793c4effce3c9f41a51d34158a0c3edf10fa30f5a5bf07433fee921a3820a719"
   }
  },
- "objects_changed": 332653,
+ "objects_changed": 333282,
  "by_change": {
-  "modified": 332653,
+  "modified": 333282,
   "added": 0,
   "deleted": 0
  },
  "geometry_changes": 0,
  "speed_rows": 0,
  "changed_keys": {
-  "bicycle": 306849,
+  "bicycle": 307486,
   "slowgo:path_closed": 200533,
   "slowgo:nofast": 106316,
   "slowgo:speed_estimate": 72701,
@@ -30,11 +35,13 @@
   "slowgo:speed_estimate_verdict": 72701,
   "slowgo:bicycle_orig": 9443,
   "slowgo:nofast_bicycle_orig": 5428,
+  "slowgo:golfpath": 566,
+  "slowgo:cart_tag": 71,
   "slowgo:short_link_open": 14
  },
  "speed_rows_reviewed_with": {},
  "street_view_derived_rows": 0,
  "osm_import_never_rows": 0,
  "element_counts": null,
- "built_utc": "2026-10-29T19:24:50Z"
+ "built_utc": "2026-11-04T20:51:33Z"
 }

@@ -85,7 +85,8 @@
    "why": "Our map has it unposted (amber). FDOT says 45/55; the rename to Central Parkway likely kept the DOT enrichment from matching it (a pipeline gap to fix too). Writing 55 makes routes along it refused under every setting, which is true.",
    "register_sources": [
     "fdot_maxspeed",
-    "sumter_sign_inventory"
+    "sumter_sign_inventory",
+    "sumter_sign_panels"
    ],
    "quarantined_sources": [],
    "in_live_map": true

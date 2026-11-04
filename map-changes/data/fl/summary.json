@@ -8,44 +8,57 @@
    "sha256": "edb9e3f4b84ea9419b0bcaa1f52e207b5aa26b79fc58b1045148395e0eec5cf0"
   },
   "final": {
-   "file": "fl-S-nofast.osm.pbf",
-   "bytes": 656981262,
-   "sha256": "20ce4bc8cc1f33c895ce105f6e3f7a9776dde5f10d020fb1a718fc5e9a9ac5f8"
+   "file": "fl-R5.osm.pbf",
+   "bytes": 656996835,
+   "sha256": "b61e25208f2493ca7af288069a604b0d942b576aa2855e4b1e16a7869ec40809"
   }
  },
- "objects_changed": 924793,
+ "objects_changed": 927514,
  "by_change": {
-  "modified": 924793,
-  "added": 0,
+  "added": 16,
+  "modified": 927498,
   "deleted": 0
  },
- "geometry_changes": 0,
- "speed_rows": 30878,
+ "geometry_changes": 8,
+ "speed_rows": 30934,
  "changed_keys": {
-  "bicycle": 875120,
+  "bicycle": 877673,
   "slowgo:path_closed": 709717,
-  "slowgo:nofast": 165400,
+  "slowgo:nofast": 165414,
   "slowgo:speed_estimate": 82578,
   "slowgo:speed_estimate_basis": 82578,
   "slowgo:speed_estimate_confidence": 82578,
   "slowgo:speed_estimate_verdict": 82578,
-  "maxspeed": 30878,
+  "maxspeed": 30934,
   "maxspeed:source": 30873,
   "slowgo:maxspeed_action": 30873,
   "slowgo:fdot_roadway": 30280,
   "slowgo:bicycle_orig": 29486,
   "slowgo:nofast_bicycle_orig": 8377,
+  "slowgo:golfpath": 2428,
   "slowgo:maxspeed_station": 593,
   "slowgo:maxspeed_sentinel": 142,
   "slowgo:maxspeed_true": 142,
+  "slowgo:src": 117,
   "slowgo:corroborated": 109,
+  "name": 86,
+  "old_name": 86,
+  "slowgo:name_fix": 86,
+  "golf_cart": 63,
+  "slowgo:cart_access": 61,
+  "source:maxspeed": 56,
+  "slowgo:cart_tag": 51,
+  "slowgo:cartlsv": 48,
   "slowgo:maxspeed_osm_orig": 47,
   "slowgo:short_link_open": 23,
+  "slowgo:gap": 16,
+  "foot": 8,
+  "highway": 8,
+  "slowgo:gap_of": 8,
   "slowgo:maxspeed_override": 5,
   "slowgo:maxspeed_source": 5,
   "slowgo:bicycle_was": 3,
   "slowgo:crossing_carveout": 3,
-  "golf_cart": 1,
   "slowgo:golf_cart_override": 1
  },
  "speed_rows_reviewed_with": {},
@@ -58,12 +71,18 @@
    "r": 190622
   },
   "final": {
-   "n": 101981736,
-   "w": 10341433,
+   "n": 101981746,
+   "w": 10341442,
    "r": 190622
   }
  },
- "built_utc": "2026-10-29T20:43:23Z",
+ "built_utc": "2026-11-04T20:28:04Z",
+ "held_pending_osm": {
+  "why": "Lazdowski Way connector: pending OpenStreetMap; ships in the next release (BackRoad Apps LLC, 2026-11-04).",
+  "rows_left_out": 10,
+  "objects_left_out": 3
+ },
+ "connections_file": "connections.json",
  "fdot_replaced_rows": {
   "ways": [
    11082370,

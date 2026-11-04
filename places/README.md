@@ -1,9 +1,15 @@
 # Places (OpenStreetMap + Overture Maps)
 
-`places.jsonl.gz`: 402,701 places, one JSON object per line, sorted by `pid`. Built 2026-10-15 from OpenStreetMap
+`places.jsonl.gz`: 402,372 places, one JSON object per line, sorted by `pid`. Built 2026-10-15 from OpenStreetMap
 (Geofabrik extracts for Florida, Georgia, New York and Arizona) and Overture Maps places release 2026-09-23.1
 (places with Overture confidence 0.6 or higher, clipped to those states). Where an OpenStreetMap place and an
 Overture place are the same place, they were merged into one record.
+
+Revisions since that build (the database our places server uses since 2026-11-04): 2026-10-30, 329 places removed that
+sit on or beside freeways (named plazas, rest areas, motorway-only lots); 2026-11-04, 75 golf courses and country clubs
+(44 records in The Villages, 31 elsewhere in Florida and Georgia) moved from the middle of the course to the place a
+cart arrives: the course's published address at its OpenStreetMap address point, its clubhouse or parking lot in
+OpenStreetMap, or the course edge where a street or cart path meets it. Only `lat` and `lng` changed on those 75.
 
 Fields: `pid` (our id: `osm:<n|w|r><id>` or `ov:<Overture id>`), `name`, `cat` / `cats` (our categories), `class`,
 `subclass`, `lat`, `lng`, `address` (`street`, `city`, `state`, `postcode`), `phone`, `website`, `menu`, `hours`,
@@ -19,7 +25,7 @@ beside `places.jsonl.gz`: every active and retired fix with what it changes, why
 the source, a reference and its licence), and a place a fix changed lists `fix:<id>` in its `sources`. Fixes taken
 from OpenStreetMap stay share-alike under the ODbL; our own observations are licensed under the ODbL as part of
 this database. Fixes waiting for our check are not applied and not published. None are submitted to
-OpenStreetMap. This release (2026-09-23.1, build of 2026-10-15) has no fixes and no `fixes.json`.
+OpenStreetMap. This release (2026-09-23.1, build of 2026-10-15 with the revisions above) has no fixes and no `fixes.json`.
 
 Google links: a `website`, `menu` or `address` value that was a Google Maps or Google Search link (maps.app.goo.gl,
 goo.gl, g.page, g.co, share.google, google.<tld>/maps|search|url, maps.google, local.google, business.google,

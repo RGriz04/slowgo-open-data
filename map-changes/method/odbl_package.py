@@ -25,6 +25,9 @@ TWO MODES FOR THE ALTERATIONS.
   stamps  only for an input whose stock extract is no longer on disk (Georgia 2026-08-31: Geofabrik keeps no dated
           copy). Every SlowGo stage stamps what it changed (slowgo:path_closed + slowgo:bicycle_orig, ...), so the
           alterations are rebuilt from the stamps. Refuses on a stamp it does not know, so it can't silently miss one.
+          `--base <earlier extract>` (stamps+diff, Georgia rebuild 5): the stamps are read from the earlier extract
+          and the later stages' changes by diff from it to --final (compose_rows), for stages whose stamps don't keep
+          the value they replaced.
 
 NEVER FOR OPENSTREETMAP (BackRoad Apps LLC, 2026-10-16). The package is an offer under ODbL 4.6, not an OSM contribution, and
 nothing here uploads anything.
@@ -311,6 +314,27 @@ def alterations_by_stamps(final):
     return rows
 
 
+def compose_rows(base_rows, delta):
+    """Rebuild 5 Georgia (2026-11-04): stock -> final from (a) the stamps of the base extract (the rebuild-4 input,
+    whose stamps stamps mode knows) and (b) an object-by-object diff base -> final (the rebuild-5 stages: golf course
+    paths, cart tags; their stamps don't keep the value they replaced, so they are read by diff, never by stamp).
+    base_rows: (t, i, stock, base, geom) from alterations_by_stamps(base); delta: (t, i, base|None, final|None, geom)
+    from alterations_by_diff(base, final). A delta object's stock tags are the base row's stock tags when the base
+    changed it, else its base tags (the base left it stock). Objects back at stock are dropped. Sorted n, w, r by id."""
+    stock_of = {(t, i): b for t, i, b, _a, _g in base_rows}
+    out, seen = {}, set()
+    for t, i, b, a, g in delta:
+        seen.add((t, i))
+        stock = None if b is None else stock_of.get((t, i), b)
+        if stock is not None and a is not None and stock == a and not g:
+            continue
+        out[(t, i)] = (t, i, stock, a, g)
+    for t, i, b, a, g in base_rows:
+        if (t, i) not in seen:
+            out[(t, i)] = (t, i, b, a, g)
+    return [out[k] for k in sorted(out, key=lambda k: (ORDER[k[0]], k[1]))]
+
+
 # ── Street View-derived rows: listed (ODbL 4.6) but never for OSM ───────────────────────────────────────────────
 SV_COLUMNS = ("street_view_derived", "osm_import")
 
@@ -524,7 +548,13 @@ def cmd_diff(a):
 def cmd_stamps(a):
     inputs = {"stock": {"file": a.stock_name or "(not on disk)", "sha256": a.stock_sha or ""},
               "final": {"file": os.path.basename(a.final), "bytes": os.path.getsize(a.final), "sha256": sha256(a.final)}}
-    write_state(a.state, alterations_by_stamps(a.final), a.out, inputs, "stamps")
+    if not a.base:
+        write_state(a.state, alterations_by_stamps(a.final), a.out, inputs, "stamps")
+        return
+    inputs["base"] = {"file": os.path.basename(a.base), "bytes": os.path.getsize(a.base), "sha256": sha256(a.base)}
+    with tempfile.TemporaryDirectory(dir=a.tmp) as td:
+        rows = compose_rows(alterations_by_stamps(a.base), alterations_by_diff(a.base, a.final, td))
+    write_state(a.state, rows, a.out, inputs, "stamps+diff")
 
 
 # ── lists: overrides, closures, cart lists (whitelisted fields only) ────────────────────────────────────────────
@@ -999,6 +1029,8 @@ def main(argv=None):
     p.add_argument("--final", required=True); p.add_argument("--out", required=True); p.add_argument("--tmp")
     p = sub.add_parser("stamps"); p.add_argument("--state", required=True); p.add_argument("--final", required=True)
     p.add_argument("--out", required=True); p.add_argument("--stock-name"); p.add_argument("--stock-sha")
+    p.add_argument("--base", help="stamped earlier extract: its stamps + a diff base -> final (stamps+diff)")
+    p.add_argument("--tmp")
     p = sub.add_parser("lists"); p.add_argument("--repo", required=True); p.add_argument("--out", required=True)
     p.add_argument("--cart-legal"); p.add_argument("--cart-lanes"); p.add_argument("--live-only", action="store_true")
     p = sub.add_parser("relabel"); p.add_argument("--out", required=True); p.add_argument("--state", required=True)

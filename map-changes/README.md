@@ -5,13 +5,13 @@ SlowGo plans golf-cart and low-speed-vehicle routes on a routing map built from 
 (https://opendatacommons.org/licenses/odbl/1-0/, full text in `../LICENSE`).
 
 We change that data before building our map: we add posted speed limits published by state transportation
-departments, close bike and walking paths that aren't tagged for golf carts, and make a small number of hand-checked
-corrections. This package contains **all of those changes**, so anyone can rebuild the same map data. Our changes are
+departments, close bike and walking paths that aren't tagged for golf carts, add a few short path connections, and make
+a small number of hand-checked corrections. This package contains **all of those changes**, so anyone can rebuild the same map data. Our changes are
 made available under the **ODbL 1.0**, the same licence as OpenStreetMap.
 
-Map build: **rebuild 4 (Florida 20ce4bc8…, Georgia 793c4eff…, New York a5177375…, Arizona aa9aed14…)**,
-the routing map in use since 2026-10-29 (routing tiles 73e87631…), the map SlowGo 1.5 uses. This release describes
-that map, minus the rows we don't offer (below, "Rows left out"). The release of 2026-10-21 described the map before it.
+Map build: **rebuild 5 (Florida b61e2520…, Georgia fca06e95…, New York a5177375…, Arizona aa9aed14…)**,
+the routing map in use since 2026-11-04 (routing tiles 35f45f21…). This release describes that map, minus the rows we
+don't offer (below, "Rows left out"). The releases of 2026-10-29 and 2026-10-21 described the maps before it.
 
 ## What's in it
 
@@ -19,9 +19,9 @@ that map, minus the rows we don't offer (below, "Rows left out"). The release of
 |---|---|
 | `data/<state>/alterations.csv.gz` | **Every change**, one row per changed tag: `osm_type` (n/w/r), `osm_id`, `change`, `key`, `before` (value in the stock OpenStreetMap extract, empty = absent), `after` (value in our map data, empty = removed). |
 | `data/<state>/speed.csv.gz` | The speed-limit part of those changes, one row per OSM way: `osm_way_id`, `maxspeed`, `maxspeed_before`, `maxspeed_source`, `slowgo_action`, `class`, `station`, `dot_roadway`, `override_id`, `street_view_derived`, `osm_import`. |
+| `data/fl/connections.json` | The 8 short path connections we added in Florida: the new nodes' coordinates and the new and changed node lists (the alteration file holds tags only). |
 | `data/<state>/summary.json` | The stock and final extracts (file name, size, SHA-256), counts, which keys changed, and what was relabelled or left out (`relabelled`, `google_rows_removed`). |
 | `lists/*.json` | The hand-ruled rule files behind some changes, each row with its sources: `fl.speed-overrides.json` (5 speed limits: 4 in The Villages and the Brownwood roundabout), `fl.golfcart-overrides.json` (1 path kept open), `fl.crossings.json` (1 signalised crossing). Only rows in the live map are listed (`in_live_map`); rules not yet in it are published when they are. |
-| `lists/cart-legal-ways.json` | The OSM way ids our app treats as tagged for golf carts (a copy ships inside the app). |
 | `method/odbl_package.py` | The script that produced the alteration files and can apply them (`apply`). |
 | `../LICENSE`, `NOTICE.md` | The licence and the attribution notice. |
 | `MANIFEST.sha256` | SHA-256 of every file. |
@@ -30,12 +30,19 @@ States and counts:
 
 | State | Stock extract | Final extract (SHA-256, first 12) | Objects changed | Speed rows | Paths closed | Faster roads closed | Method |
 |---|---|---|---|---|---|---|---|
-| Florida | florida-260831.osm.pbf | fl-S-nofast.osm.pbf (20ce4bc8cc1f) | 924,793 | 30,878 | 709,717 | 165,400 | diff |
-| Georgia | georgia-260831.osm.pbf (Geofabrik 2026-08-31, stock) | ga-S-nofast.osm.pbf (793c4effce3c) | 332,653 | 0 | 200,533 | 106,316 | stamps |
+| Florida | florida-260831.osm.pbf | fl-R5.osm.pbf (b61e25208f24) | 927,514 | 30,934 | 709,717 + 2,428 golf course | 165,414 | diff |
+| Georgia | georgia-260831.osm.pbf (Geofabrik 2026-08-31, stock) | ga-R5.osm.pbf (fca06e95391b) | 333,282 | 0 | 200,533 + 566 golf course | 106,316 | stamps + diff |
 | New York | new-york-latest.osm.pbf | ny-S-nofast.osm.pbf (a5177375c405) | 748,866 | 51,574 | 617,056 | 80,396 | diff |
 | Arizona | arizona-261006.osm.pbf | az-S-nofast.osm.pbf (aa9aed14cda1) | 375,335 | 29,798 | 278,188 | 70,777 | diff |
 
-No node moved and no object was added or deleted in any state (geometry changes: 0).
+No node moved and nothing was deleted. In Florida we added 8 short path connections (16 new objects: 8 ways and 8
+nodes, ids from 9000000000000, so they can't clash with OpenStreetMap ids), and the 8 roads and paths they join gained
+one node each (`geometry` rows; `data/fl/connections.json` has the coordinates and node lists). The other states: no
+geometry changes.
+
+**Lazdowski Way connector: pending OpenStreetMap; ships in the next release.** A ninth connection in our live map (in
+The Villages, Florida) is left out of this release until it is in OpenStreetMap (`data/fl/summary.json`,
+`held_pending_osm`).
 
 ## How to rebuild our map data
 
@@ -46,13 +53,18 @@ No node moved and no object was added or deleted in any state (geometry changes:
 2. Apply the changes (Python 3 with `osmium` installed):
    `python3 method/odbl_package.py apply --stock florida-260831.osm.pbf --alterations data/fl/alterations.csv.gz --out florida-slowgo.osm.pbf`
    The script refuses any object whose stock tags aren't what the file expects, so a wrong base extract is caught.
+   It applies tag changes only and stops on Florida's `added` and `geometry` rows: first drop those rows
+   (`gzip -dc data/fl/alterations.csv.gz | grep -v -E '^[nw],[0-9]+,(added|geometry),' | gzip > fl-tags.csv.gz`),
+   apply `fl-tags.csv.gz`, then add the nodes and ways in `data/fl/connections.json` (new objects, plus the 8 changed
+   node lists) with any OpenStreetMap editing library.
 3. The result is tag-for-tag our map input for that state (we merge the four states with `osmium merge` and build
-   Valhalla routing tiles from the merge). The rebuilt files should match the SHA-256 of our final extracts.
+   Valhalla routing tiles from the merge), except in Florida for the connector held for OpenStreetMap (above).
 
-Georgia note: its changes were rebuilt from the stamps our path-closing and faster-road steps leave on every way they
-change (`slowgo:path_closed`, `slowgo:bicycle_orig`, `slowgo:nofast`, `slowgo:nofast_bicycle_orig`), because we no
-longer hold the stock 2026-08-31 Georgia extract. All other states are a direct object-by-object comparison of the stock and
-final extracts.
+Georgia note: we no longer hold the stock 2026-08-31 Georgia extract. Its changes up to the previous map were rebuilt
+from the stamps our path-closing and faster-road steps leave on every way they change (`slowgo:path_closed`,
+`slowgo:bicycle_orig`, `slowgo:nofast`, `slowgo:nofast_bicycle_orig`), and this map's new changes by an
+object-by-object comparison with the previous map's Georgia input (`stamps --base`; the base file is named in
+`summary.json`). All other states are a direct object-by-object comparison of the stock and final extracts.
 
 ## What the changes are
 
@@ -81,6 +93,26 @@ final extracts.
   (`slowgo:speed_estimate`, `_confidence`, `_basis`, `_verdict`; an estimate, never a posted limit), are closed to
   our cart router. A crossing of such a road stays possible. This changes only our routing.
 
+- **Golf course paths closed** (`bicycle=no`, `slowgo:golfpath=cartpath|inside|private`): new in this map. Paths
+  inside a golf course (or tagged `golf=cartpath`) that aren't tagged as public cart routes are closed to our cart
+  router, so routes don't ride through a course.
+- **Golf-cart tag wins** (`bicycle=yes`, `slowgo:cart_tag=yes`): new in this map. Where OpenStreetMap allows golf carts
+  (`golf_cart=yes|designated`) on a way that says `bicycle=no`, our cart router follows the golf-cart tag.
+- **Villages District rule** (`bicycle=no`, `slowgo:cartlsv=Villages posted 35+|Villages roundabout`): new in this
+  map. 44 District roads posted 35 mph or more and 4 District roundabouts in The Villages, Florida, closed to our cart
+  router, following the Village Community Development Districts' golf car rules; which roads are District roads comes
+  from Sumter County's road centrelines. Marked cart lanes stay open.
+- **Sumter County speed limits** (`maxspeed`, `source:maxspeed=Sumter County`, `slowgo:src=sumter-sign:<record>`): new
+  in this map. 56 unposted county roads get the posted limit from Sumter County's sign records. (In `speed.csv.gz` their
+  `maxspeed_source` column is empty; the source is the `source:maxspeed` tag.)
+- **Wildwood golf-cart access** (`golf_cart=yes`, `slowgo:cart_access=wildwood_permitted`,
+  `slowgo:src=wildwood-gcd:<record>`): new in this map. 61 ways the City of Wildwood's Golf Cart District Map permits.
+- **Path name fix** (`name=Multi-Modal Path`, earlier spelling in `old_name`, `slowgo:name_fix=yes`): 86 Villages
+  paths whose name was misspelled.
+- **Path connections** (`highway=path`, `golf_cart=yes`, `slowgo:gap=yes`, `slowgo:gap_of=<path way>`): new in this
+  map. 8 short connectors (30 m or less) from a cart path's dead end to the nearest local road, drawn from
+  OpenStreetMap's own geometry (`data/fl/connections.json`).
+
 None of these are edits to OpenStreetMap itself; they exist only in our copy. We never submit automated changes to
 OpenStreetMap.
 
@@ -103,8 +135,8 @@ Also not here, by our rule that everything in this package must come from a sour
   contributor street imagery). The two Arizona rule rows for North 91st Avenue in Sun City (posted 40) name such a
   source beside the Arizona DOT, so their rule rows are not in `lists/`; the values themselves, from the Arizona
   DOT's records, are in `data/az/speed.csv.gz` (override ids `AZ-SUNCITY-N91ST-*`).
-- **Rules not yet in the live map** (South Carolina closures, the Villages golf-cart rule): published with the map
-  that first uses them.
+- **Rules not yet in the live map** (South Carolina closures): published with the map that first uses them.
+- **The Lazdowski Way connector** (above): pending OpenStreetMap; ships in the next release.
 
 None of the values here should be imported into OpenStreetMap automatically; when editing OpenStreetMap, use the
 department's own published data.
