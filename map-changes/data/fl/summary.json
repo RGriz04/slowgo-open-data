@@ -8,32 +8,32 @@
    "sha256": "edb9e3f4b84ea9419b0bcaa1f52e207b5aa26b79fc58b1045148395e0eec5cf0"
   },
   "final": {
-   "file": "fl-R5.osm.pbf",
-   "bytes": 656996835,
-   "sha256": "b61e25208f2493ca7af288069a604b0d942b576aa2855e4b1e16a7869ec40809"
+   "file": "fl-R6.osm.pbf",
+   "bytes": 656999504,
+   "sha256": "a568afdfaf07a7f8ad234443a0a5b28dc99c7328d9d0be47294357df91c2d8d3"
   }
  },
- "objects_changed": 927514,
+ "objects_changed": 927549,
  "by_change": {
-  "added": 16,
-  "modified": 927498,
+  "added": 25,
+  "modified": 927524,
   "deleted": 0
  },
- "geometry_changes": 8,
- "speed_rows": 30934,
+ "geometry_changes": 16,
+ "speed_rows": 30961,
  "changed_keys": {
-  "bicycle": 877673,
+  "bicycle": 877688,
   "slowgo:path_closed": 709717,
   "slowgo:nofast": 165414,
-  "slowgo:speed_estimate": 82578,
-  "slowgo:speed_estimate_basis": 82578,
-  "slowgo:speed_estimate_confidence": 82578,
-  "slowgo:speed_estimate_verdict": 82578,
-  "maxspeed": 30934,
+  "slowgo:speed_estimate": 82579,
+  "slowgo:speed_estimate_basis": 82579,
+  "slowgo:speed_estimate_confidence": 82579,
+  "slowgo:speed_estimate_verdict": 82579,
+  "maxspeed": 30961,
   "maxspeed:source": 30873,
   "slowgo:maxspeed_action": 30873,
   "slowgo:fdot_roadway": 30280,
-  "slowgo:bicycle_orig": 29486,
+  "slowgo:bicycle_orig": 29501,
   "slowgo:nofast_bicycle_orig": 8377,
   "slowgo:golfpath": 2428,
   "slowgo:maxspeed_station": 593,
@@ -41,25 +41,42 @@
   "slowgo:maxspeed_true": 142,
   "slowgo:src": 117,
   "slowgo:corroborated": 109,
-  "name": 86,
+  "name": 93,
   "old_name": 86,
   "slowgo:name_fix": 86,
-  "golf_cart": 63,
+  "golf_cart": 73,
   "slowgo:cart_access": 61,
   "source:maxspeed": 56,
   "slowgo:cart_tag": 51,
   "slowgo:cartlsv": 48,
   "slowgo:maxspeed_osm_orig": 47,
+  "slowgo:maxspeed_source": 32,
+  "slowgo:maxspeed_basis": 27,
+  "slowgo:maxspeed_inherit": 27,
   "slowgo:short_link_open": 23,
+  "slowgo:signal_split": 17,
+  "highway": 17,
   "slowgo:gap": 16,
+  "slowgo:signal_crossing": 10,
   "foot": 8,
-  "highway": 8,
   "slowgo:gap_of": 8,
   "slowgo:maxspeed_override": 5,
-  "slowgo:maxspeed_source": 5,
+  "slowgo:golf_cart_orig": 5,
+  "slowgo:rider_sign": 5,
+  "oneway": 5,
+  "tiger:cfcc": 5,
+  "tiger:county": 5,
+  "tiger:name_base": 5,
+  "tiger:name_type": 5,
   "slowgo:bicycle_was": 3,
   "slowgo:crossing_carveout": 3,
-  "slowgo:golf_cart_override": 1
+  "tiger:reviewed": 3,
+  "tiger:zip_left": 3,
+  "tiger:zip_right": 3,
+  "source": 2,
+  "slowgo:golf_cart_override": 1,
+  "cycleway": 1,
+  "tiger:name_direction_suffix": 1
  },
  "speed_rows_reviewed_with": {},
  "street_view_derived_rows": 0,
@@ -72,30 +89,23 @@
   },
   "final": {
    "n": 101981746,
-   "w": 10341442,
+   "w": 10341451,
    "r": 190622
   }
  },
- "built_utc": "2026-11-04T20:28:04Z",
+ "built_utc": "2026-11-27T20:41:55Z",
  "held_pending_osm": {
-  "why": "Lazdowski Way connector: pending OpenStreetMap; ships in the next release (BackRoad Apps LLC, 2026-11-04).",
-  "rows_left_out": 10,
-  "objects_left_out": 3
- },
- "connections_file": "connections.json",
- "fdot_replaced_rows": {
-  "ways": [
-   11082370,
-   82485118,
-   82486612,
-   85796493,
-   136353936,
-   842819231,
-   1065386871,
-   1530464319
+  "why": "Lazdowski Way connector: pending OpenStreetMap; ships in the next release (BackRoad Apps LLC, 2026-11-04; still held 2026-11-27).",
+  "objects": [
+   "w9000000000008",
+   "n9000000000008",
+   "n9000000100008"
   ],
-  "source": "Florida Department of Transportation, Maximum Speed Limit (TDA)",
-  "recorded": "2026-10-29",
-  "note": "FDOT's own value on roads whose earlier value rested on a Street View look; listed as FDOT rows."
- }
+  "node_list_changes_left_out": [
+   "w859054758",
+   "w909072253"
+  ],
+  "rows_left_out": 10
+ },
+ "connections_file": "connections.json"
 }

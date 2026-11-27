@@ -1,0 +1,45 @@
+{
+ "file": "fl.rider-sign-closures.json",
+ "what": "Road stretches closed to carts in OUR extract because a rider reported a posted sign (BackRoad Apps LLC's rule 2026-11-09: a rider's written sign report is enough; no OSM edit). An active entry writes bicycle=no (the only access bit our bicycle-based cart costing obeys, see golfcart_ban.py) and golf_cart=no onto exactly these ways, stamped slowgo:rider_sign=<id> with the prior golf_cart and bicycle values kept in slowgo:golf_cart_orig and slowgo:bicycle_orig. Never an OSM upload. Applied by rider_sign_closures.py, first in rebuild 6.",
+ "active_rows": 2,
+ "inactive_rows_omitted": 0,
+ "rows": [
+  {
+   "id": "FL-VILLAGES-PEARL-PLACE-END",
+   "active": true,
+   "action": "closed to carts (bicycle=no, golf_cart=no)",
+   "way_ids": [
+    1457623921,
+    1545248930
+   ],
+   "where": "The Villages, Eastport: the last stretch of Pearl Place before Corbin Trail (28.76634, -81.98239 to 28.76686, -81.98234)",
+   "source": "A rider's written sign report, 2026-11-09, with a screenshot of the route (BackRoad Apps LLC's rule 2026-11-09: a rider's written sign report is enough). No aerial imagery was used for this closure.",
+   "ruled_on": "2026-11-09",
+   "reason": "No golf carts beyond here (at the end of Pearl Place)",
+   "register_sources": [
+    "rider_facebook_sign_report"
+   ],
+   "quarantined_sources": [],
+   "in_live_map": true
+  },
+  {
+   "id": "FL-VILLAGES-LANDSTONE-BLVD",
+   "active": true,
+   "action": "closed to carts (bicycle=no, golf_cart=no)",
+   "way_ids": [
+    1185513996,
+    1119501579,
+    1119501580
+   ],
+   "where": "The Villages, Middleton (City of Wildwood): the Landstone Boulevard roundabout at Dr Randy McDaniel Way (28.7467, -82.0049) and Landstone Boulevard south of it to Barr Boulevard (28.7405, -82.0032), both carriageways",
+   "source": "OpenStreetMap golf_cart=no on all 3 ways + the Villages tester's written field report (2026-11-12, passed on by BackRoad Apps LLC). No District or county source in our register names this road either way (Sumter roads layer: not a District road; Wildwood golf cart layer: not listed).",
+   "ruled_on": "2026-11-12",
+   "reason": "Carts can't use Landstone Boulevard (tester's written field report, 2026-11-12, reported as \"Lansdowne Boulevard\"; no sign wording given). OpenStreetMap already tags these 3 pieces golf_cart=no.",
+   "register_sources": [
+    "villages_tester_field_report"
+   ],
+   "quarantined_sources": [],
+   "in_live_map": true
+  }
+ ]
+}

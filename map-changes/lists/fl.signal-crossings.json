@@ -1,0 +1,289 @@
+{
+ "file": "fl.signal-crossings.json",
+ "what": "Sun City Center / Kings Point (box [27.66, -82.396, 27.745, -82.325]): carts cross SR 674 and US 301 only at a traffic signal (within 30 m). Pieces of a crossing road away from a signal are closed to golf carts and bikes; split pieces are new ways (ids from 9200000000000) over the same OpenStreetMap nodes, described in data/fl/connections.json. Rule: BackRoad Apps LLC, BackRoad Apps LLC's ruling 2026-11-13; signal locations: OpenStreetMap highway=traffic_signals.",
+ "summary": {
+  "open:median": 12,
+  "closed:median": 9,
+  "closed:node": 1,
+  "open:node": 3
+ },
+ "rows": [
+  {
+   "osm_way_id": 10972360,
+   "name": "Brody Boulevard",
+   "highway": "residential",
+   "closed": false,
+   "piece": "OpenStreetMap way (kept id)",
+   "tags_after": {},
+   "mid": [
+    27.7015361,
+    -82.3369817
+   ],
+   "in_live_map": true
+  },
+  {
+   "osm_way_id": 10979449,
+   "name": "Del Webb Boulevard West",
+   "highway": "tertiary",
+   "closed": true,
+   "piece": "OpenStreetMap way (kept id)",
+   "tags_after": {
+    "bicycle": "no",
+    "golf_cart": "no"
+   },
+   "mid": [
+    27.7122991,
+    -82.3631285
+   ],
+   "in_live_map": true
+  },
+  {
+   "osm_way_id": 10996797,
+   "name": "Hospital Drive",
+   "highway": "residential",
+   "closed": true,
+   "piece": "OpenStreetMap way (kept id)",
+   "tags_after": {
+    "bicycle": "no",
+    "golf_cart": "no"
+   },
+   "mid": [
+    27.7122985,
+    -82.3648969
+   ],
+   "in_live_map": true
+  },
+  {
+   "osm_way_id": 10996856,
+   "name": "Upper Creek Drive",
+   "highway": "residential",
+   "closed": true,
+   "piece": "OpenStreetMap way (kept id)",
+   "tags_after": {
+    "bicycle": "no",
+    "golf_cart": "no"
+   },
+   "mid": [
+    27.7122926,
+    -82.3666528
+   ],
+   "in_live_map": true
+  },
+  {
+   "osm_way_id": 84075952,
+   "name": "33rd Street Southeast",
+   "highway": "tertiary",
+   "closed": true,
+   "piece": "OpenStreetMap way (kept id)",
+   "tags_after": {
+    "bicycle": "no",
+    "golf_cart": "no"
+   },
+   "mid": [
+    27.7129902,
+    -82.3920566
+   ],
+   "in_live_map": true
+  },
+  {
+   "osm_way_id": 205386682,
+   "name": "Valencia Grande Avenue",
+   "highway": "residential",
+   "closed": true,
+   "piece": "OpenStreetMap way (kept id)",
+   "tags_after": {
+    "bicycle": "no",
+    "golf_cart": "no"
+   },
+   "mid": [
+    27.7343983,
+    -82.3351255
+   ],
+   "in_live_map": true
+  },
+  {
+   "osm_way_id": 646130362,
+   "name": "",
+   "highway": "service",
+   "closed": true,
+   "piece": "OpenStreetMap way (kept id)",
+   "tags_after": {
+    "bicycle": "no",
+    "golf_cart": "no"
+   },
+   "mid": [
+    27.710582,
+    -82.335336
+   ],
+   "in_live_map": true
+  },
+  {
+   "osm_way_id": 646578716,
+   "name": "Valencia Grande Avenue",
+   "highway": "residential",
+   "closed": false,
+   "piece": "OpenStreetMap way (kept id)",
+   "tags_after": {},
+   "mid": [
+    27.7344895,
+    -82.3345491
+   ],
+   "in_live_map": true
+  },
+  {
+   "osm_way_id": 842922359,
+   "name": "",
+   "highway": "service",
+   "closed": true,
+   "piece": "OpenStreetMap way (kept id)",
+   "tags_after": {
+    "bicycle": "no",
+    "golf_cart": "no"
+   },
+   "mid": [
+    27.729864,
+    -82.3351327
+   ],
+   "in_live_map": true
+  },
+  {
+   "osm_way_id": 923277303,
+   "name": "",
+   "highway": "residential",
+   "closed": true,
+   "piece": "OpenStreetMap way (kept id)",
+   "tags_after": {
+    "bicycle": "no",
+    "golf_cart": "no"
+   },
+   "mid": [
+    27.7125043,
+    -82.3279678
+   ],
+   "in_live_map": true
+  },
+  {
+   "osm_way_id": 9200000000000,
+   "name": "Brody Boulevard",
+   "highway": "residential",
+   "closed": true,
+   "piece": "new split piece",
+   "tags_after": {
+    "bicycle": "no",
+    "golf_cart": "no"
+   },
+   "mid": [
+    27.7015327,
+    -82.3387008
+   ],
+   "in_live_map": true
+  },
+  {
+   "osm_way_id": 9200000000001,
+   "name": "Brody Boulevard",
+   "highway": "residential",
+   "closed": false,
+   "piece": "new split piece",
+   "tags_after": {},
+   "mid": [
+    27.7015157,
+    -82.3370698
+   ],
+   "in_live_map": true
+  },
+  {
+   "osm_way_id": 9200000000002,
+   "name": "Del Webb Boulevard West",
+   "highway": "tertiary",
+   "closed": false,
+   "piece": "new split piece",
+   "tags_after": {},
+   "mid": [
+    27.7258774,
+    -82.3535821
+   ],
+   "in_live_map": true
+  },
+  {
+   "osm_way_id": 9200000000003,
+   "name": "Hospital Drive",
+   "highway": "residential",
+   "closed": false,
+   "piece": "new split piece",
+   "tags_after": {},
+   "mid": [
+    27.7126397,
+    -82.3649018
+   ],
+   "in_live_map": true
+  },
+  {
+   "osm_way_id": 9200000000004,
+   "name": "Upper Creek Drive",
+   "highway": "residential",
+   "closed": false,
+   "piece": "new split piece",
+   "tags_after": {},
+   "mid": [
+    27.7144954,
+    -82.3677321
+   ],
+   "in_live_map": true
+  },
+  {
+   "osm_way_id": 9200000000005,
+   "name": "Valencia Grande Avenue",
+   "highway": "residential",
+   "closed": false,
+   "piece": "new split piece",
+   "tags_after": {},
+   "mid": [
+    27.7343879,
+    -82.3345711
+   ],
+   "in_live_map": true
+  },
+  {
+   "osm_way_id": 9200000000006,
+   "name": "",
+   "highway": "service",
+   "closed": false,
+   "piece": "new split piece",
+   "tags_after": {},
+   "mid": [
+    27.7106579,
+    -82.3355596
+   ],
+   "in_live_map": true
+  },
+  {
+   "osm_way_id": 9200000000007,
+   "name": "Valencia Grande Avenue",
+   "highway": "residential",
+   "closed": true,
+   "piece": "new split piece",
+   "tags_after": {
+    "bicycle": "no",
+    "golf_cart": "no"
+   },
+   "mid": [
+    27.7345117,
+    -82.3351252
+   ],
+   "in_live_map": true
+  },
+  {
+   "osm_way_id": 9200000000008,
+   "name": "",
+   "highway": "service",
+   "closed": false,
+   "piece": "new split piece",
+   "tags_after": {},
+   "mid": [
+    27.7298582,
+    -82.3348815
+   ],
+   "in_live_map": true
+  }
+ ]
+}

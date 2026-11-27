@@ -1,6 +1,6 @@
 # Places (OpenStreetMap + Overture Maps)
 
-`places.jsonl.gz`: 402,372 places, one JSON object per line, sorted by `pid`. Built 2026-10-15 from OpenStreetMap
+`places.jsonl.gz`: 402,353 places, one JSON object per line, sorted by `pid`. Built 2026-10-15 from OpenStreetMap
 (Geofabrik extracts for Florida, Georgia, New York and Arizona) and Overture Maps places release 2026-09-23.1
 (places with Overture confidence 0.6 or higher, clipped to those states). Where an OpenStreetMap place and an
 Overture place are the same place, they were merged into one record.
@@ -10,6 +10,14 @@ sit on or beside freeways (named plazas, rest areas, motorway-only lots); 2026-1
 (44 records in The Villages, 31 elsewhere in Florida and Georgia) moved from the middle of the course to the place a
 cart arrives: the course's published address at its OpenStreetMap address point, its clubhouse or parking lot in
 OpenStreetMap, or the course edge where a street or cart path meets it. Only `lat` and `lng` changed on those 75.
+2026-11-12 and 2026-11-25: 2 places moved to where a cart arrives (an OpenStreetMap address point or parking-lot
+drive), a misplaced duplicate and a closed place removed; 2026-11-27, after riders' reports and our check of our own
+ride stops: 23 closed or wrong places removed, 3 renamed to the name on the business today, and 7 places neither
+source had added, all in The Villages (ids `sg:…`, `sources` = `slowgo:rider-report-2026-11-27`): Lucky Goat Coffee,
+Tacos & Tequila Cantina, LUXE Steakhouse & Cellar, Port Side Coffee, CFS Coffee and Oak & Stone, each pinned at its
+OpenStreetMap address point (CFS Coffee's is approximate: which storefront in its building isn't published), and Smalls
+Sliders, pinned at the location the business publishes on its own store page. Where a place is also known by another
+name, `alt_names` lists it.
 
 Fields: `pid` (our id: `osm:<n|w|r><id>` or `ov:<Overture id>`), `name`, `cat` / `cats` (our categories), `class`,
 `subclass`, `lat`, `lng`, `address` (`street`, `city`, `state`, `postcode`), `phone`, `website`, `menu`, `hours`,
@@ -25,7 +33,8 @@ beside `places.jsonl.gz`: every active and retired fix with what it changes, why
 the source, a reference and its licence), and a place a fix changed lists `fix:<id>` in its `sources`. Fixes taken
 from OpenStreetMap stay share-alike under the ODbL; our own observations are licensed under the ODbL as part of
 this database. Fixes waiting for our check are not applied and not published. None are submitted to
-OpenStreetMap. This release (2026-09-23.1, build of 2026-10-15 with the revisions above) has no fixes and no `fixes.json`.
+OpenStreetMap. This release (2026-09-23.1, build of 2026-10-15 with the revisions above) has no `fixes.json`: its hand changes
+are the revisions above, applied to the build, and the 7 added places carry their source in `sources`.
 
 Google links: a `website`, `menu` or `address` value that was a Google Maps or Google Search link (maps.app.goo.gl,
 goo.gl, g.page, g.co, share.google, google.<tld>/maps|search|url, maps.google, local.google, business.google,

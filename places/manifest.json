@@ -4,29 +4,30 @@
   "built": "2026-10-15",
   "min_confidence": "0.6",
   "places": "402372",
-  "revision": "r5: r4 + 75 golf rows at their arrival points (2026-11-04)"
+  "revision": "r9: r7 + the r8 changes, Smalls Sliders and CFS Coffee at Middleton, Port Side Coffee and Oak & Stone at Eastport; r8: r7 + the Loops stop audit (BackRoad Apps LLC, 2026-11-27): 23 closed / wrong places removed, 3 renamed (incl. The Grove House), Lucky Goat Coffee, Tacos & Tequila Cantina, LUXE Steakhouse & Cellar added"
  },
- "total_places": 402372,
+ "total_places": 402353,
  "files": {
   "places.jsonl.gz": {
-   "places": 402372,
-   "bytes": 34196998,
-   "sha256": "0494b131e18b168ddca3e87dd34964ac48bfc1b5040ec2ba0559be3488d8af4d"
+   "places": 402353,
+   "bytes": 34194810,
+   "sha256": "74659cf14eaf3f12b4b1752f880b50648bc818beb2349caf4711551e99ec6ad3"
   }
  },
  "rows_by_source": {
-  "overture:meta": 200663,
-  "osm": 157357,
-  "overture:foursquare": 47710,
-  "overture:brightquery": 45253,
+  "overture:meta": 200654,
+  "osm": 157356,
+  "overture:foursquare": 47695,
+  "overture:brightquery": 45252,
   "overture:microsoft": 32855,
-  "overture:alltheplaces": 9614,
+  "overture:alltheplaces": 9613,
   "overture:dac": 7585,
   "overture:renderseo": 119,
+  "slowgo:rider-report-2026-11-27": 7,
   "overture:pinmeto": 1
  },
  "rows_by_address_state": {
-  "FL": 147372,
+  "FL": 147353,
   "NY": 144041,
   "GA": 69221,
   "AZ": 41337,

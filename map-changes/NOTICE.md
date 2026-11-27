@@ -27,8 +27,14 @@ SlowGo):
 
 Laws the lists cite (public law; named for reference): Florida Statutes §316.2122 (`lists/fl.crossings.json`).
 
-Observations by BackRoad Apps LLC (SlowGo) (a field report on `lists/fl.crossings.json`, our golf-cart path override)
-are released under the ODbL as part of this database.
+Observations by BackRoad Apps LLC (SlowGo) (a field report on `lists/fl.crossings.json`, our golf-cart path override,
+and two riders' written reports behind `lists/fl.rider-sign-closures.json`, reduced to their dates) are released under
+the ODbL as part of this database.
+
+Aerial imagery: one path connector in our live map (Lazdowski Way, The Villages, Florida) was traced by BackRoad Apps
+LLC from **Esri World Imagery** and **Bing aerial imagery**, under each provider's permission to trace its imagery for
+OpenStreetMap. It is not in this package: it is held until it is in OpenStreetMap, and ships then with the credit
+"Connector traced from Esri World Imagery / Bing aerial imagery". No other value in this package uses aerial imagery.
 
 Every source behind this package may be republished under the ODbL ("yes" or "yes with credit" in our source
 register). Nothing here comes from Google, from South Carolina's state transportation department, or from a source whose terms for open

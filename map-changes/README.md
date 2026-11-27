@@ -9,9 +9,11 @@ departments, close bike and walking paths that aren't tagged for golf carts, add
 a small number of hand-checked corrections. This package contains **all of those changes**, so anyone can rebuild the same map data. Our changes are
 made available under the **ODbL 1.0**, the same licence as OpenStreetMap.
 
-Map build: **rebuild 5 (Florida b61e2520…, Georgia fca06e95…, New York a5177375…, Arizona aa9aed14…)**,
-the routing map in use since 2026-11-04 (routing tiles 35f45f21…). This release describes that map, minus the rows we
-don't offer (below, "Rows left out"). The releases of 2026-10-29 and 2026-10-21 described the maps before it.
+Map build: **rebuild 5b (Florida a568afdf…, Georgia fca06e95…, New York a5177375…, Arizona aa9aed14…)**,
+the routing map in use since 2026-11-17. This release describes that map, minus the rows we don't offer (below, "Rows
+left out"). The releases of 2026-11-04, 2026-10-29 and 2026-10-21 described the maps before it. New in 5b, all in
+Florida: two road stretches in The Villages closed after riders reported them, the Sun City Center signal-crossing
+rule, and 27 short unposted road pieces that take their street's posted limit.
 
 ## What's in it
 
@@ -19,9 +21,9 @@ don't offer (below, "Rows left out"). The releases of 2026-10-29 and 2026-10-21 
 |---|---|
 | `data/<state>/alterations.csv.gz` | **Every change**, one row per changed tag: `osm_type` (n/w/r), `osm_id`, `change`, `key`, `before` (value in the stock OpenStreetMap extract, empty = absent), `after` (value in our map data, empty = removed). |
 | `data/<state>/speed.csv.gz` | The speed-limit part of those changes, one row per OSM way: `osm_way_id`, `maxspeed`, `maxspeed_before`, `maxspeed_source`, `slowgo_action`, `class`, `station`, `dot_roadway`, `override_id`, `street_view_derived`, `osm_import`. |
-| `data/fl/connections.json` | The 8 short path connections we added in Florida: the new nodes' coordinates and the new and changed node lists (the alteration file holds tags only). |
+| `data/fl/connections.json` | The geometry we added in Florida: the 8 short path connections (new nodes' coordinates) and the 9 Sun City Center signal-split pieces, with the new and changed node lists (the alteration file holds tags only). |
 | `data/<state>/summary.json` | The stock and final extracts (file name, size, SHA-256), counts, which keys changed, and what was relabelled or left out (`relabelled`, `google_rows_removed`). |
-| `lists/*.json` | The hand-ruled rule files behind some changes, each row with its sources: `fl.speed-overrides.json` (5 speed limits: 4 in The Villages and the Brownwood roundabout), `fl.golfcart-overrides.json` (1 path kept open), `fl.crossings.json` (1 signalised crossing). Only rows in the live map are listed (`in_live_map`); rules not yet in it are published when they are. |
+| `lists/*.json` | The hand-ruled rule files behind some changes, each row with its sources: `fl.speed-overrides.json` (5 speed limits: 4 in The Villages and the Brownwood roundabout), `fl.golfcart-overrides.json` (1 path kept open), `fl.crossings.json` (1 signalised crossing), `fl.rider-sign-closures.json` (2 road stretches closed after riders' written reports), `fl.signal-crossings.json` (19 Sun City Center crossing pieces: 10 closed, 9 open at a signal), `fl.speed-inherit.json` (27 short unposted pieces and the posted way each inherits from). Only rows in the live map are listed (`in_live_map`); rules not yet in it are published when they are. |
 | `method/odbl_package.py` | The script that produced the alteration files and can apply them (`apply`). |
 | `../LICENSE`, `NOTICE.md` | The licence and the attribution notice. |
 | `MANIFEST.sha256` | SHA-256 of every file. |
@@ -30,19 +32,22 @@ States and counts:
 
 | State | Stock extract | Final extract (SHA-256, first 12) | Objects changed | Speed rows | Paths closed | Faster roads closed | Method |
 |---|---|---|---|---|---|---|---|
-| Florida | florida-260831.osm.pbf | fl-R5.osm.pbf (b61e25208f24) | 927,514 | 30,934 | 709,717 + 2,428 golf course | 165,414 | diff |
+| Florida | florida-260831.osm.pbf | fl-R6.osm.pbf (a568afdfaf07) | 927,549 | 30,961 | 709,717 + 2,428 golf course | 165,414 | diff |
 | Georgia | georgia-260831.osm.pbf (Geofabrik 2026-08-31, stock) | ga-R5.osm.pbf (fca06e95391b) | 333,282 | 0 | 200,533 + 566 golf course | 106,316 | stamps + diff |
 | New York | new-york-latest.osm.pbf | ny-S-nofast.osm.pbf (a5177375c405) | 748,866 | 51,574 | 617,056 | 80,396 | diff |
 | Arizona | arizona-261006.osm.pbf | az-S-nofast.osm.pbf (aa9aed14cda1) | 375,335 | 29,798 | 278,188 | 70,777 | diff |
 
 No node moved and nothing was deleted. In Florida we added 8 short path connections (16 new objects: 8 ways and 8
 nodes, ids from 9000000000000, so they can't clash with OpenStreetMap ids), and the 8 roads and paths they join gained
-one node each (`geometry` rows; `data/fl/connections.json` has the coordinates and node lists). The other states: no
-geometry changes.
+one node each. At Sun City Center we cut 9 crossing pieces out of their ways so carts cross SR 674 and US 301 only at
+a traffic signal (9 new ways, ids from 9200000000000, over the same OpenStreetMap nodes; no new nodes). Together that
+is 25 added objects and 16 `geometry` rows; `data/fl/connections.json` has the coordinates and node lists. The other
+states: no geometry changes.
 
 **Lazdowski Way connector: pending OpenStreetMap; ships in the next release.** A ninth connection in our live map (in
 The Villages, Florida) is left out of this release until it is in OpenStreetMap (`data/fl/summary.json`,
-`held_pending_osm`).
+`held_pending_osm`). It is the one piece of our map traced from aerial imagery (Esri World Imagery and Bing, under
+their permission to trace for OpenStreetMap); see `NOTICE.md`.
 
 ## How to rebuild our map data
 
@@ -55,7 +60,7 @@ The Villages, Florida) is left out of this release until it is in OpenStreetMap 
    The script refuses any object whose stock tags aren't what the file expects, so a wrong base extract is caught.
    It applies tag changes only and stops on Florida's `added` and `geometry` rows: first drop those rows
    (`gzip -dc data/fl/alterations.csv.gz | grep -v -E '^[nw],[0-9]+,(added|geometry),' | gzip > fl-tags.csv.gz`),
-   apply `fl-tags.csv.gz`, then add the nodes and ways in `data/fl/connections.json` (new objects, plus the 8 changed
+   apply `fl-tags.csv.gz`, then add the nodes and ways in `data/fl/connections.json` (new objects, plus the changed
    node lists) with any OpenStreetMap editing library.
 3. The result is tag-for-tag our map input for that state (we merge the four states with `osmium merge` and build
    Valhalla routing tiles from the merge), except in Florida for the connector held for OpenStreetMap (above).
@@ -109,8 +114,16 @@ object-by-object comparison with the previous map's Georgia input (`stamps --bas
   `slowgo:src=wildwood-gcd:<record>`): new in this map. 61 ways the City of Wildwood's Golf Cart District Map permits.
 - **Path name fix** (`name=Multi-Modal Path`, earlier spelling in `old_name`, `slowgo:name_fix=yes`): 86 Villages
   paths whose name was misspelled.
-- **Path connections** (`highway=path`, `golf_cart=yes`, `slowgo:gap=yes`, `slowgo:gap_of=<path way>`): new in this
-  map. 8 short connectors (30 m or less) from a cart path's dead end to the nearest local road, drawn from
+- **Rider sign closures** (`bicycle=no`, `golf_cart=no`, `slowgo:rider_sign=<id>`, earlier values in
+  `slowgo:golf_cart_orig` and `slowgo:bicycle_orig`): new in this map. 5 ways in The Villages (the end of Pearl Place;
+  the Landstone Boulevard roundabout and its south half) closed to our cart router after a rider's or tester's written
+  report; rows in `lists/fl.rider-sign-closures.json`.
+- **Signal crossings** (`slowgo:signal_split=<way>`, `slowgo:signal_crossing=scc`): new in this map. At Sun City
+  Center, pieces of a road crossing SR 674 or US 301 away from a traffic signal are closed to our cart router; signal
+  locations come from OpenStreetMap; rows in `lists/fl.signal-crossings.json`.
+- **Speed gaps** (`maxspeed`, `slowgo:maxspeed_inherit=<way>`, `slowgo:maxspeed_basis`): new in this map. 27 short
+  unposted road pieces take the posted limit of the street they belong to; rows in `lists/fl.speed-inherit.json`.
+- **Path connections** (`highway=path`, `golf_cart=yes`, `slowgo:gap=yes`, `slowgo:gap_of=<path way>`): 8 short connectors (30 m or less) from a cart path's dead end to the nearest local road, drawn from
   OpenStreetMap's own geometry (`data/fl/connections.json`).
 
 None of these are edits to OpenStreetMap itself; they exist only in our copy. We never submit automated changes to

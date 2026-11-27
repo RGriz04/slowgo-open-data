@@ -13,8 +13,8 @@ Planned home: https://github.com/RGriz04/slowgo-open-data
 
 | Folder | What it is | Size |
 |---|---|---|
-| `map-changes/` | Every change we made to OpenStreetMap data before building the routing map that is live today (Florida, Georgia, New York, Arizona; in use since 2026-11-04): speed limits from state transportation departments and Florida county records, path closures for our cart router, golf-cart access from city records, 8 short path connections, a few hand-checked corrections. One row per changed tag, with the value before and after, plus the rule files behind them and the script that applies them to a stock OpenStreetMap extract. Start with `map-changes/README.md`. | about 20 MB |
-| `places/` | The places database behind SlowGo's place search and place cards: OpenStreetMap places merged with Overture Maps places (402,372 places in Florida, Georgia, New York and Arizona, Overture release 2026-09-23.1, our build of 2026-10-15 with the 2026-10-30 and 2026-11-04 revisions, the one our places server uses). One JSON object per line. See `places/README.md`. | about 34 MB |
+| `map-changes/` | Every change we made to OpenStreetMap data before building the routing map that is live today (Florida, Georgia, New York, Arizona; in use since 2026-11-17): speed limits from state transportation departments and Florida county records, path closures for our cart router, golf-cart access from city records, 8 short path connections, signal-only crossings at Sun City Center, two road stretches closed after riders' reports, a few hand-checked corrections. One row per changed tag, with the value before and after, plus the rule files behind them and the script that applies them to a stock OpenStreetMap extract. Start with `map-changes/README.md`. | about 20 MB |
+| `places/` | The places database behind SlowGo's place search and place cards: OpenStreetMap places merged with Overture Maps places (402,353 places in Florida, Georgia, New York and Arizona, Overture release 2026-09-23.1, our build of 2026-10-15 with the revisions through 2026-11-27, the one our places server uses). One JSON object per line. See `places/README.md`. | about 34 MB |
 | `tools/` | `export_places.py`, the script that wrote `places/` from our places build. | small |
 | `licences/` | The licences of the Overture sources merged into `places/` (CDLA Permissive 2.0, Apache 2.0 and Foursquare's NOTICE, CC0 1.0) and Overture's attribution page for this release. | small |
 | `LICENSE` | The Open Database License 1.0. | |
@@ -52,8 +52,8 @@ observations are credited to BackRoad Apps LLC (SlowGo).
   gone from the live map; 8 of those roads now carry the Florida DOT's own value and are listed as FDOT rows
   (`map-changes/README.md`, "Rows left out"). In `places/`, website and address values that were Google Maps or
   Google Search links are removed (the places stay; `places/README.md`).
-- **The Lazdowski Way connector** (one path connection in our live map): pending OpenStreetMap; ships in the next
-  release (`map-changes/README.md`).
+- **The Lazdowski Way connector** (one path connection in our live map, traced from Esri World Imagery / Bing aerial
+  imagery): pending OpenStreetMap; ships in the next release (`map-changes/README.md`, `map-changes/NOTICE.md`).
 - **No edits to OpenStreetMap itself.** Everything here lives only in our copy. We don't submit automated changes to
   OpenStreetMap.
 - **Map tiles and the routing graph** are built from these databases and aren't included; they can be rebuilt from
