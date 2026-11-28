@@ -4,30 +4,31 @@
   "built": "2026-10-15",
   "min_confidence": "0.6",
   "places": "402372",
-  "revision": "r9: r7 + the r8 changes, Smalls Sliders and CFS Coffee at Middleton, Port Side Coffee and Oak & Stone at Eastport; r8: r7 + the Loops stop audit (BackRoad Apps LLC, 2026-11-27): 23 closed / wrong places removed, 3 renamed (incl. The Grove House), Lucky Goat Coffee, Tacos & Tequila Cantina, LUXE Steakhouse & Cellar added"
+  "revision": "r10: r9 + 8 Middleton places, Victory Sports Grill at its own address, 9 closed or not-a-place removals (11 entries) and 2 street numbers (BackRoad Apps LLC, 2026-11-28); r9: r7 + the r8 changes, Smalls Sliders and CFS Coffee at Middleton, Port Side Coffee and Oak & Stone at Eastport; r8: r7 + the Loops stop audit (BackRoad Apps LLC, 2026-11-27): 23 closed / wrong places removed, 3 renamed (incl. The Grove House), Lucky Goat Coffee, Tacos & Tequila Cantina, LUXE Steakhouse & Cellar added"
  },
- "total_places": 402353,
+ "total_places": 402350,
  "files": {
   "places.jsonl.gz": {
-   "places": 402353,
-   "bytes": 34194810,
-   "sha256": "74659cf14eaf3f12b4b1752f880b50648bc818beb2349caf4711551e99ec6ad3"
+   "places": 402350,
+   "bytes": 34194183,
+   "sha256": "6567fe13f5c748a370242303d9e02ddf11e270aaaeae436df7dc51e4f99753df"
   }
  },
  "rows_by_source": {
-  "overture:meta": 200654,
-  "osm": 157356,
-  "overture:foursquare": 47695,
-  "overture:brightquery": 45252,
-  "overture:microsoft": 32855,
+  "overture:meta": 200653,
+  "osm": 157355,
+  "overture:foursquare": 47694,
+  "overture:brightquery": 45251,
+  "overture:microsoft": 32851,
   "overture:alltheplaces": 9613,
-  "overture:dac": 7585,
+  "overture:dac": 7581,
   "overture:renderseo": 119,
+  "slowgo:place-check-2026-11-28": 8,
   "slowgo:rider-report-2026-11-27": 7,
   "overture:pinmeto": 1
  },
  "rows_by_address_state": {
-  "FL": 147353,
+  "FL": 147350,
   "NY": 144041,
   "GA": 69221,
   "AZ": 41337,
