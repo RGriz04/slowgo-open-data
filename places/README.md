@@ -1,6 +1,6 @@
 # Places (OpenStreetMap + Overture Maps)
 
-`places.jsonl.gz`: 402,350 places, one JSON object per line, sorted by `pid`. Built 2026-10-15 from OpenStreetMap
+`places.jsonl.gz`: 402,348 places, one JSON object per line, sorted by `pid`. Built 2026-10-15 from OpenStreetMap
 (Geofabrik extracts for Florida, Georgia, New York and Arizona) and Overture Maps places release 2026-09-23.1
 (places with Overture confidence 0.6 or higher, clipped to those states). Where an OpenStreetMap place and an
 Overture place are the same place, they were merged into one record.
@@ -20,7 +20,8 @@ Sliders, pinned at the location the business publishes on its own store page. Wh
 name, `alt_names` lists it. 2026-11-28, after our check of our own ride stops: 11 records removed (7 closed places and
 4 delivery-only brand listings that are not places to visit), 2 street numbers corrected, 1 place moved to its own address
 point, and 8 places at Middleton neither source had added (`sources` = `slowgo:place-check-2026-11-28`), each pinned at
-its OpenStreetMap address point.
+its OpenStreetMap address point. 2026-12-03: 2 more records removed (a closed place and a likely
+closed one).
 
 Fields: `pid` (our id: `osm:<n|w|r><id>` or `ov:<Overture id>`), `name`, `cat` / `cats` (our categories), `class`,
 `subclass`, `lat`, `lng`, `address` (`street`, `city`, `state`, `postcode`), `phone`, `website`, `menu`, `hours`,
