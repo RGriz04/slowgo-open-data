@@ -4,34 +4,39 @@
   "built": "2026-10-15",
   "min_confidence": "0.6",
   "places": "402372",
-  "revision": "r11: r10 + 2 removals (Planet Smoothie, 870 N US-441, closed; Orange Blossom Cafe, 3212 Fenney Way, likely closed) (BackRoad Apps LLC, 2026-12-01); r10: r9 + 8 Middleton places, Victory Sports Grill at its own address, 9 closed or not-a-place removals (11 entries) and 2 street numbers (BackRoad Apps LLC, 2026-11-28); r9: r7 + the r8 changes, Smalls Sliders and CFS Coffee at Middleton, Port Side Coffee and Oak & Stone at Eastport; r8: r7 + the Loops stop audit (BackRoad Apps LLC, 2026-11-27): 23 closed / wrong places removed, 3 renamed (incl. The Grove House), Lucky Goat Coffee, Tacos & Tequila Cantina, LUXE Steakhouse & Cellar added"
+  "revision": "r24: r11 + (2026-12-12) Sun City, Arizona: 5 recreation centers added (Sundial, Lakeview, Mountain View, Oakmont, Sun Bowl Amphitheatre), Willow Creek golf listed once (2 copies removed), a misplaced Starbucks copy removed; (2026-12-15/16) Peachtree City, Georgia: M.T. Allen Memorial Library, Frederick Brown Jr. Amphitheater, Drake Field, City Hall and Piedmont Fayette Hospital added, the Braelinn and Glenloch \"Recreation Center\" duplicates removed (their names kept as search names on the Recreation Complex records), 2 Overture copies of Kroger fuel stations removed and the map fuel stations named \"Kroger (gas station)\"; Sun City, Arizona: Banner Boswell Medical Center added, \"Marinette Recreation Center\" as a search name, one Sun City Country Club record (pin at the clubhouse, food added; the separate food copy removed), the Safeway at 10926 W Bell Rd pinned at its store front (BackRoad Apps LLC). Seasonal lit-street search entries (r12 to r24) are not part of the open data; r11: r10 + 2 removals (Planet Smoothie, 870 N US-441, closed; Orange Blossom Cafe, 3212 Fenney Way, likely closed) (BackRoad Apps LLC, 2026-12-01); r10: r9 + 8 Middleton places, Victory Sports Grill at its own address, 9 closed or not-a-place removals (11 entries) and 2 street numbers (BackRoad Apps LLC, 2026-11-28); r9: r7 + the r8 changes, Smalls Sliders and CFS Coffee at Middleton, Port Side Coffee and Oak & Stone at Eastport; r8: r7 + the Loops stop audit (BackRoad Apps LLC, 2026-11-27): 23 closed / wrong places removed, 3 renamed (incl. The Grove House), Lucky Goat Coffee, Tacos & Tequila Cantina, LUXE Steakhouse & Cellar added"
  },
- "total_places": 402348,
+ "total_places": 402351,
  "files": {
   "places.jsonl.gz": {
-   "places": 402348,
-   "bytes": 34193976,
-   "sha256": "d5f3df754274d3a9103c08c6b109a4aa3f986d3481318cba80b747a71898b536"
+   "places": 402351,
+   "bytes": 34194425,
+   "sha256": "796acf6e3b76dc4fd5df26d5387a1b0db9a4ef89d834099d65df79204fe4a950"
   }
  },
  "rows_by_source": {
-  "overture:meta": 200652,
-  "osm": 157355,
+  "overture:meta": 200650,
+  "osm": 157363,
   "overture:foursquare": 47693,
   "overture:brightquery": 45251,
-  "overture:microsoft": 32851,
-  "overture:alltheplaces": 9613,
+  "overture:microsoft": 32849,
+  "overture:alltheplaces": 9612,
   "overture:dac": 7581,
   "overture:renderseo": 119,
   "slowgo:place-check-2026-11-28": 8,
   "slowgo:rider-report-2026-11-27": 7,
+  "rcsc:suncityaz.org": 5,
+  "city:peachtree-city.org": 4,
+  "club:suncitycountryclub.org": 1,
+  "adhs:azdhs.gov": 1,
+  "cms:npiregistry": 1,
   "overture:pinmeto": 1
  },
  "rows_by_address_state": {
   "FL": 147348,
   "NY": 144041,
-  "GA": 69221,
-  "AZ": 41337,
+  "GA": 69222,
+  "AZ": 41339,
   "NJ": 38,
   "PA": 29,
   "NV": 28,
