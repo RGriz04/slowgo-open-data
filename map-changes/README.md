@@ -12,7 +12,7 @@ made available under the **ODbL 1.0**, the same licence as OpenStreetMap.
 Map build: **rebuild 5b (Florida a568afdf…, Georgia fca06e95…, New York a5177375…, Arizona aa9aed14…)**,
 the routing map in use since 2026-11-17. This release describes that map, minus the rows we don't offer (below, "Rows
 left out"). The releases of 2026-11-04, 2026-10-29 and 2026-10-21 described the maps before it. New in 5b, all in
-Florida: two road stretches in The Villages closed after riders reported them, the Sun City Center signal-crossing
+Florida: two road stretches in The Villages® community closed after riders reported them, the Sun City Center signal-crossing
 rule, and 27 short unposted road pieces that take their street's posted limit.
 
 ## What's in it
@@ -23,7 +23,7 @@ rule, and 27 short unposted road pieces that take their street's posted limit.
 | `data/<state>/speed.csv.gz` | The speed-limit part of those changes, one row per OSM way: `osm_way_id`, `maxspeed`, `maxspeed_before`, `maxspeed_source`, `slowgo_action`, `class`, `station`, `dot_roadway`, `override_id`, `street_view_derived`, `osm_import`. |
 | `data/fl/connections.json` | The geometry we added in Florida: the 8 short path connections (new nodes' coordinates) and the 9 Sun City Center signal-split pieces, with the new and changed node lists (the alteration file holds tags only). |
 | `data/<state>/summary.json` | The stock and final extracts (file name, size, SHA-256), counts, which keys changed, and what was relabelled or left out (`relabelled`, `google_rows_removed`). |
-| `lists/*.json` | The hand-ruled rule files behind some changes, each row with its sources: `fl.speed-overrides.json` (5 speed limits: 4 in The Villages and the Brownwood roundabout), `fl.golfcart-overrides.json` (1 path kept open), `fl.crossings.json` (1 signalised crossing), `fl.rider-sign-closures.json` (2 road stretches closed after riders' written reports), `fl.signal-crossings.json` (19 Sun City Center crossing pieces: 10 closed, 9 open at a signal), `fl.speed-inherit.json` (27 short unposted pieces and the posted way each inherits from). Only rows in the live map are listed (`in_live_map`); rules not yet in it are published when they are. |
+| `lists/*.json` | The hand-ruled rule files behind some changes, each row with its sources: `fl.speed-overrides.json` (5 speed limits: 4 in The Villages® community and the Brownwood roundabout), `fl.golfcart-overrides.json` (1 path kept open), `fl.crossings.json` (1 signalised crossing), `fl.rider-sign-closures.json` (2 road stretches closed after riders' written reports), `fl.signal-crossings.json` (19 Sun City Center crossing pieces: 10 closed, 9 open at a signal), `fl.speed-inherit.json` (27 short unposted pieces and the posted way each inherits from). Only rows in the live map are listed (`in_live_map`); rules not yet in it are published when they are. |
 | `method/odbl_package.py` | The script that produced the alteration files and can apply them (`apply`). |
 | `../LICENSE`, `NOTICE.md` | The licence and the attribution notice. |
 | `MANIFEST.sha256` | SHA-256 of every file. |
@@ -45,7 +45,7 @@ is 25 added objects and 16 `geometry` rows; `data/fl/connections.json` has the c
 states: no geometry changes.
 
 **Lazdowski Way connector: pending OpenStreetMap; ships in the next release.** A ninth connection in our live map (in
-The Villages, Florida) is left out of this release until it is in OpenStreetMap (`data/fl/summary.json`,
+The Villages® community, Florida) is left out of this release until it is in OpenStreetMap (`data/fl/summary.json`,
 `held_pending_osm`). It is the one piece of our map traced from aerial imagery (Esri World Imagery and Bing, under
 their permission to trace for OpenStreetMap); see `NOTICE.md`.
 
@@ -103,8 +103,8 @@ object-by-object comparison with the previous map's Georgia input (`stamps --bas
   router, so routes don't ride through a course.
 - **Golf-cart tag wins** (`bicycle=yes`, `slowgo:cart_tag=yes`): new in this map. Where OpenStreetMap allows golf carts
   (`golf_cart=yes|designated`) on a way that says `bicycle=no`, our cart router follows the golf-cart tag.
-- **Villages District rule** (`bicycle=no`, `slowgo:cartlsv=Villages posted 35+|Villages roundabout`): new in this
-  map. 44 District roads posted 35 mph or more and 4 District roundabouts in The Villages, Florida, closed to our cart
+- **District rule in The Villages® community** (`bicycle=no`, `slowgo:cartlsv=Villages posted 35+|Villages roundabout`): new in this
+  map. 44 District roads posted 35 mph or more and 4 District roundabouts in The Villages® community, Florida, closed to our cart
   router, following the Village Community Development Districts' golf car rules; which roads are District roads comes
   from Sumter County's road centrelines. Marked cart lanes stay open.
 - **Sumter County speed limits** (`maxspeed`, `source:maxspeed=Sumter County`, `slowgo:src=sumter-sign:<record>`): new
@@ -112,10 +112,10 @@ object-by-object comparison with the previous map's Georgia input (`stamps --bas
   `maxspeed_source` column is empty; the source is the `source:maxspeed` tag.)
 - **Wildwood golf-cart access** (`golf_cart=yes`, `slowgo:cart_access=wildwood_permitted`,
   `slowgo:src=wildwood-gcd:<record>`): new in this map. 61 ways the City of Wildwood's Golf Cart District Map permits.
-- **Path name fix** (`name=Multi-Modal Path`, earlier spelling in `old_name`, `slowgo:name_fix=yes`): 86 Villages
-  paths whose name was misspelled.
+- **Path name fix** (`name=Multi-Modal Path`, earlier spelling in `old_name`, `slowgo:name_fix=yes`): 86 paths in The Villages® community
+  whose name was misspelled.
 - **Rider sign closures** (`bicycle=no`, `golf_cart=no`, `slowgo:rider_sign=<id>`, earlier values in
-  `slowgo:golf_cart_orig` and `slowgo:bicycle_orig`): new in this map. 5 ways in The Villages (the end of Pearl Place;
+  `slowgo:golf_cart_orig` and `slowgo:bicycle_orig`): new in this map. 5 ways in The Villages® community (the end of Pearl Place;
   the Landstone Boulevard roundabout and its south half) closed to our cart router after a rider's or tester's written
   report; rows in `lists/fl.rider-sign-closures.json`.
 - **Signal crossings** (`slowgo:signal_split=<way>`, `slowgo:signal_crossing=scc`): new in this map. At Sun City
@@ -164,3 +164,5 @@ Published by BackRoad Apps LLC (SlowGo).
 ## Questions
 
 Write to hello@slowgoapp.com.
+
+THE VILLAGES® is a registered trademark of Holding Company of The Villages, Inc. BackRoad Apps LLC is not affiliated with, or sponsored by, Holding Company of The Villages, Inc. or its affiliated entities.

@@ -33,7 +33,7 @@ Both databases are made available under the **Open Database License 1.0** (`LICE
   OpenStreetMap: `licences/overture-attribution-2026-09-23.1.txt` and its places guide).
 - **State transportation departments** (Florida, Arizona, New York) publish the speed limits in `map-changes/`.
   We name them as a courtesy; they provide their data "as is" and don't endorse SlowGo. **Sumter County, Florida**
-  and **City of Wildwood, Florida** public records are the source of some Villages-area speed limits, District roads and
+  and **City of Wildwood, Florida** public records are the source of some speed limits in The Villages® community area, District roads and
   golf-cart access. Details in `map-changes/NOTICE.md`.
 
 If you use this data, credit "© OpenStreetMap contributors" and "Overture Maps Foundation", keep Foursquare's
@@ -67,3 +67,5 @@ We add a dated release here whenever we rebuild the routing map or the places da
 ## Contact
 
 hello@slowgoapp.com
+
+THE VILLAGES® is a registered trademark of Holding Company of The Villages, Inc. BackRoad Apps LLC is not affiliated with, or sponsored by, Holding Company of The Villages, Inc. or its affiliated entities.

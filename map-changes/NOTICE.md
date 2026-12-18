@@ -18,7 +18,7 @@ SlowGo):
   public records (Florida Constitution art. I §24; chapter 119 Florida Statutes; Microdecisions, Inc. v. Skinner,
   889 So. 2d 871 (Fla. 2d DCA 2004)).
 - Sumter County, Florida (public records) — sign panel records (Sign_CrewEdits): speed limits on 56 county roads
-  (`source:maxspeed=Sumter County`, `slowgo:src=sumter-sign:<record>`); road centrelines: which roads in The Villages
+  (`source:maxspeed=Sumter County`, `slowgo:src=sumter-sign:<record>`); road centrelines: which roads in The Villages® community
   are District roads (`slowgo:cartlsv`).
 - City of Wildwood, Florida (public records) — Golf Cart District Map: golf-cart access on 61 ways
   (`slowgo:cart_access=wildwood_permitted`, `slowgo:src=wildwood-gcd:<record>`).
@@ -31,7 +31,7 @@ Observations by BackRoad Apps LLC (SlowGo) (a field report on `lists/fl.crossing
 and two riders' written reports behind `lists/fl.rider-sign-closures.json`, reduced to their dates) are released under
 the ODbL as part of this database.
 
-Aerial imagery: one path connector in our live map (Lazdowski Way, The Villages, Florida) was traced by BackRoad Apps
+Aerial imagery: one path connector in our live map (Lazdowski Way, The Villages® community, Florida) was traced by BackRoad Apps
 LLC from **Esri World Imagery** and **Bing aerial imagery**, under each provider's permission to trace its imagery for
 OpenStreetMap. It is not in this package: it is held until it is in OpenStreetMap, and ships then with the credit
 "Connector traced from Esri World Imagery / Bing aerial imagery". No other value in this package uses aerial imagery.
@@ -41,3 +41,5 @@ register). Nothing here comes from Google, from South Carolina's state transport
 republishing are unclear; rows that rest on such a source are left out (`README.md`, "What's not in it").
 
 `method/odbl_package.py` is a script by BackRoad Apps LLC (SlowGo), included so the alteration files can be checked and applied.
+
+THE VILLAGES® is a registered trademark of Holding Company of The Villages, Inc. BackRoad Apps LLC is not affiliated with, or sponsored by, Holding Company of The Villages, Inc. or its affiliated entities.

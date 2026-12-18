@@ -7,13 +7,13 @@ Overture place are the same place, they were merged into one record.
 
 Revisions since that build (the database our places server uses since 2026-11-04): 2026-10-30, 329 places removed that
 sit on or beside freeways (named plazas, rest areas, motorway-only lots); 2026-11-04, 75 golf courses and country clubs
-(44 records in The Villages, 31 elsewhere in Florida and Georgia) moved from the middle of the course to the place a
+(44 records in The Villages® community, 31 elsewhere in Florida and Georgia) moved from the middle of the course to the place a
 cart arrives: the course's published address at its OpenStreetMap address point, its clubhouse or parking lot in
 OpenStreetMap, or the course edge where a street or cart path meets it. Only `lat` and `lng` changed on those 75.
 2026-11-12 and 2026-11-25: 2 places moved to where a cart arrives (an OpenStreetMap address point or parking-lot
 drive), a misplaced duplicate and a closed place removed; 2026-11-27, after riders' reports and our check of our own
 ride stops: 23 closed or wrong places removed, 3 renamed to the name on the business today, and 7 places neither
-source had added, all in The Villages (ids `sg:…`, `sources` = `slowgo:rider-report-2026-11-27`): Lucky Goat Coffee,
+source had added, all in The Villages® community (ids `sg:…`, `sources` = `slowgo:rider-report-2026-11-27`): Lucky Goat Coffee,
 Tacos & Tequila Cantina, LUXE Steakhouse & Cellar, Port Side Coffee, CFS Coffee and Oak & Stone, each pinned at its
 OpenStreetMap address point (CFS Coffee's is approximate: which storefront in its building isn't published), and Smalls
 Sliders, pinned at the location the business publishes on its own store page. Where a place is also known by another
@@ -26,8 +26,8 @@ amphitheater, a ball field, City Hall and a hospital in Peachtree City, Georgia;
 (duplicate copies of places already listed: 2 recreation centers, 2 fuel stations, a country club, a golf course listed
 twice, a misplaced coffee shop copy), and 7 corrected (search names, one pin moved to its clubhouse, one to its store
 front, two fuel stations named for their store). 2026-12-17 to 2026-12-18: 12 records added (8 dog parks and 2 golf
-courses in The Villages, Florida; 2 libraries in Sun City, Arizona), 8 removed (duplicate or misplaced copies: 3 of one
-restaurant in The Villages; 2 tennis center buildings, a fieldhouse, a community center and a pharmacy in Peachtree City,
+courses in The Villages® community, Florida; 2 libraries in Sun City, Arizona), 8 removed (duplicate or misplaced copies: 3 of one
+restaurant in The Villages® community; 2 tennis center buildings, a fieldhouse, a community center and a pharmacy in Peachtree City,
 Georgia), and 45 corrected (41 golf course pins moved to the starter shack or clubhouse at the course's published street
 address, search names, a street name, a spelling and a house number). Seasonal holiday-lights search entries are not
 included.
@@ -62,3 +62,5 @@ null, because a mailbox can be a person's; the place stays.
 Licence: Open Database License 1.0 (`../LICENSE`), © OpenStreetMap contributors and Overture Maps Foundation; the
 Overture source licences and Foursquare's NOTICE are in `../licences/`. Made with `../tools/export_places.py`.
 Published by BackRoad Apps LLC (SlowGo); a fix's `by` fields name BackRoad Apps LLC, never a person.
+
+THE VILLAGES® is a registered trademark of Holding Company of The Villages, Inc. BackRoad Apps LLC is not affiliated with, or sponsored by, Holding Company of The Villages, Inc. or its affiliated entities.
