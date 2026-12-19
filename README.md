@@ -14,7 +14,7 @@ Planned home: https://github.com/RGriz04/slowgo-open-data
 | Folder | What it is | Size |
 |---|---|---|
 | `map-changes/` | Every change we made to OpenStreetMap data before building the routing map that is live today (Florida, Georgia, New York, Arizona; in use since 2026-11-17): speed limits from state transportation departments and Florida county records, path closures for our cart router, golf-cart access from city records, 8 short path connections, signal-only crossings at Sun City Center, two road stretches closed after riders' reports, a few hand-checked corrections. One row per changed tag, with the value before and after, plus the rule files behind them and the script that applies them to a stock OpenStreetMap extract. Start with `map-changes/README.md`. | about 20 MB |
-| `places/` | The places database behind SlowGo's place search and place cards: OpenStreetMap places merged with Overture Maps places (402,355 places in Florida, Georgia, New York and Arizona, Overture release 2026-09-23.1, our build of 2026-10-15 with the revisions through 2026-11-28, the one our places server uses). One JSON object per line. See `places/README.md`. | about 34 MB |
+| `places/` | The places database behind SlowGo's place search and place cards: OpenStreetMap places merged with Overture Maps places (402,355 places in Florida, Georgia, New York and Arizona, Overture release 2026-09-23.1, our build of 2026-10-15 with the revisions through 2026-12-18, the one our places server uses). One JSON object per line. See `places/README.md`. | about 34 MB |
 | `tools/` | `export_places.py`, the script that wrote `places/` from our places build. | small |
 | `licences/` | The licences of the Overture sources merged into `places/` (CDLA Permissive 2.0, Apache 2.0 and Foursquare's NOTICE, CC0 1.0) and Overture's attribution page for this release. | small |
 | `LICENSE` | The Open Database License 1.0. | |
@@ -63,6 +63,12 @@ observations are credited to BackRoad Apps LLC (SlowGo).
 
 We add a dated release here whenever we rebuild the routing map or the places database. Each `summary.json` and
 `places/manifest.json` names the exact build and its SHA-256 hashes.
+
+Release of 2026-12-19: no data file changed. Since the release of 2026-12-18, the only change to what SlowGo serves is
+its seasonal holiday-lights list (two lit streets added on 2026-12-18 in the evening); lit streets and the lights list
+are not part of these databases. The routing map (in use since 2026-11-17) and the places database (402,355 places) are
+the ones in the release of 2026-12-18, checked again on 2026-12-19 by exporting the live places database a second time:
+the same records, line for line.
 
 ## Contact
 
